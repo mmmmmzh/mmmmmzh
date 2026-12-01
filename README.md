@@ -18,12 +18,12 @@ I implemented post-training for DrivoR’s trajectory generator, compared reinfo
 
 ### DynaDreamer · Does modeling vehicle dynamics help the policy reach its goal?
 
-I independently implemented a dynamics-conditioned world model and built a paired evaluation with frozen policies. Across three training seeds and 120 evaluation episodes, **both methods reached the goal in 16 of 60 episodes each**. Longer training was interrupted, so the arrival-rate comparison covers the short runs.
+I independently implemented a dynamics-conditioned world model and built a paired evaluation with frozen policies. Across three training seeds and 120 evaluation episodes, **both methods reached the goal in 16 of 60 episodes each**. Longer training was interrupted, so the arrival-rate comparison covers the short runs. [What the 16/60 tie tells us](https://github.com/mmmmmzh/mmmmmzh/blob/main/research/dynadreamer.md)
 
 ### π0.5 on LIBERO · Which demonstrations help a robot policy adapt?
 
-I built the V100 training and evaluation pipeline to test demonstration selection, data coverage, and recovery. The study included **16,000 evaluations across four LIBERO suites** and 126 rollouts focused on recovery. I found no verified advantage from demonstration selection, and recovery varied across training seeds.
+I built the V100 training and evaluation pipeline to test demonstration selection, data coverage, and recovery. The study included **16,000 evaluations across four LIBERO suites** and 126 rollouts focused on recovery. I found no verified advantage from demonstration selection, and recovery varied across training seeds. [How I evaluated demonstration selection and recovery](https://github.com/mmmmmzh/mmmmmzh/blob/main/research/libero.md)
 
 ## Engineering
 
-**Fund Rebalance Agent** is an offline LangGraph application I built to make agent decisions auditable. You can follow a research proposal through deterministic risk checks, human review, and an audit log in Streamlit using synthetic data. [Code and local demo](https://github.com/mmmmmzh/fund-rebalance-agent#readme)
+**Fund Rebalance Agent** is an offline LangGraph application I built to make agent decisions auditable. You can follow a research proposal through deterministic risk checks, human review, and an audit log in Streamlit using synthetic data. [See one review without installing (中文)](https://github.com/mmmmmzh/fund-rebalance-agent/blob/5ab85858ca2224780d3ea503753e04f6a2107f9f/README.md#一次周五候选复核) · [Code and local demo](https://github.com/mmmmmzh/fund-rebalance-agent#readme)

@@ -18,12 +18,12 @@
 
 ### DynaDreamer · 把车辆动力学纳入世界模型，能让策略更常到达目标吗？
 
-我独立实现了以车辆动力学为条件的世界模型，并搭建了冻结策略的配对评测。评测覆盖三个训练种子、合计 120 个回合，**两种方法各自都在 60 个回合中成功到达 16 次**。后续长程训练中断，到达率结论限于这批短程训练。
+我独立实现了以车辆动力学为条件的世界模型，并搭建了冻结策略的配对评测。评测覆盖三个训练种子、合计 120 个回合，**两种方法各自都在 60 个回合中成功到达 16 次**。后续长程训练中断，到达率结论限于这批短程训练。[两组同为 16/60，还能看出什么？](https://github.com/mmmmmzh/mmmmmzh/blob/main/research/dynadreamer.md#zh)
 
 ### π0.5 / LIBERO · 哪些示范有助于机器人策略适应任务？
 
-我搭建了 V100 上的训练与评测流程，比较示范选择、数据覆盖与策略恢复表现。四套 LIBERO 任务合计完成 **16,000 次评测**，另有 126 个专门观察恢复行为的回合。实验尚未验证示范选择有收益，恢复表现也随训练种子变化。
+我搭建了 V100 上的训练与评测流程，比较示范选择、数据覆盖与策略恢复表现。四套 LIBERO 任务合计完成 **16,000 次评测**，另有 126 个专门观察恢复行为的回合。实验尚未验证示范选择有收益，恢复表现也随训练种子变化。[示范选样和失败恢复分别怎样评测？](https://github.com/mmmmmzh/mmmmmzh/blob/main/research/libero.md#zh)
 
 ## 工程作品
 
-**Fund Rebalance Agent** 是我用 LangGraph 搭建的离线应用。可以用合成数据在 Streamlit 里跟随一条研究建议，查看风险规则、人工复核和审计记录。[代码与本地演示](https://github.com/mmmmmzh/fund-rebalance-agent#readme)
+**Fund Rebalance Agent** 是我用 LangGraph 搭建的离线应用。可以用合成数据在 Streamlit 里跟随一条研究建议，查看风险规则、人工复核和审计记录。[免安装查看一次人工复核](https://github.com/mmmmmzh/fund-rebalance-agent/blob/5ab85858ca2224780d3ea503753e04f6a2107f9f/README.md#一次周五候选复核) · [代码与本地演示](https://github.com/mmmmmzh/fund-rebalance-agent#readme)
