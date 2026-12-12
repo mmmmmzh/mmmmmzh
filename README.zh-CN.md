@@ -6,15 +6,17 @@
 
 ## Driving Language Atlas · 驾驶指令评测图谱
 
-模型听到“横道有人时停车让行”，会在横道前停住吗？我把相机画面、规划轨迹和判分规则放在同一个案例里。这段回放里，车身在 **2.6 秒**时第一次触及横道，判定为“进入横道前未停稳”。从这一刻往前看速度曲线就能核对原因。按本例规则，进入前车速须连续半秒保持在 0.2 米/秒或以下。
+**听到“横道有人时停车让行”，模型规划的车会停下吗？** 我把相机画面、规划轨迹和判分规则放在同一段开环回放里。车身在 **2.6 秒**时首次触及横道，进入前最低速度仍有 **4.60 米/秒**。本例要求进入前连续半秒保持在 0.2 米/秒或以下。
 
-[看人行横道回放](https://mmmmmzh.github.io/driving-language-atlas/#crosswalk-response/case/before) · [浏览完整图谱](https://mmmmmzh.github.io/driving-language-atlas/) · [下载开环评测结果（JSON）](https://mmmmmzh.github.io/driving-language-atlas/evidence/result-atlas.json)
+[![车身在 2.6 秒时首次触及横道，进入前最低速度为 4.60 米每秒，未满足停车条件。点击图像查看交互回放。](assets/crosswalk-preview.gif)](https://mmmmmzh.github.io/driving-language-atlas/#crosswalk-response/case/before)
+
+[看人行横道回放](https://mmmmmzh.github.io/driving-language-atlas/#crosswalk-response/case/before) · [浏览完整图谱](https://mmmmmzh.github.io/driving-language-atlas/) · [下载开环评测结果（JSON）](https://mmmmmzh.github.io/driving-language-atlas/evidence/result-atlas.json) · [静态图](assets/crosswalk-preview.svg)
 
 ## 代表研究
 
 ### DrivoR · 强化学习给轨迹规划带来了什么？
 
-我实现了 DrivoR 轨迹生成器的后训练，在相同预算下比较强化学习与监督训练，并单独研究了训练时的经验回放。在 **12,146 个评测场景**上，强化学习组的规划综合评分（PDMS）比监督组高 **0.13481 个百分点**。这组结果来自一个训练种子。与原始模型相比，碰撞时间安全指标（TTC）仍然较低。[DrivoR 原项目](https://github.com/valeoai/DrivoR)
+我实现了 DrivoR 轨迹生成器的后训练，在相同预算下比较强化学习与监督训练，并单独研究了训练时的经验回放。在 **12,146 个评测场景**上，强化学习组的规划综合评分（PDMS）比监督组高 **0.13481 个百分点**。这组结果来自一个训练种子。与原始模型相比，碰撞时间安全指标（TTC）仍然较低。[这组增量和谁比？](https://github.com/mmmmmzh/mmmmmzh/blob/main/research/drivor.md#zh) · [DrivoR 原项目](https://github.com/valeoai/DrivoR)
 
 ### DynaDreamer · 把车辆动力学纳入世界模型，能让策略更常到达目标吗？
 

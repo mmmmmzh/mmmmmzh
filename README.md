@@ -6,15 +6,17 @@ I study world models and policy learning for autonomous driving and robot manipu
 
 ## Driving Language Atlas
 
-Does a driving model follow an instruction to yield? My atlas lets you inspect the camera views, the planned trajectory, and the scoring rule together. In one replay, the vehicle reached the crosswalk at **2.6 seconds** without meeting the stopping rule. Jump to first contact and trace its speed backward to see why. The test requires half a second at or below 0.2 m/s before entering.
+**Does the planner stop when asked to yield?** I built an open-loop replay that puts the camera views, trajectory and scoring rule side by side. The car reached the crosswalk at **2.6 s**. The lowest recorded speed before entry was **4.60 m/s**, while the rule requires 0.5 s at or below 0.2 m/s.
 
-[Explore the crosswalk replay (中文)](https://mmmmmzh.github.io/driving-language-atlas/#crosswalk-response/case/before) · [Browse the atlas](https://mmmmmzh.github.io/driving-language-atlas/) · [Download the open-loop results (JSON)](https://mmmmmzh.github.io/driving-language-atlas/evidence/result-atlas.json)
+[![The vehicle reaches the crosswalk at 2.6 s. The minimum speed before entry is 4.60 m/s. Select the replay to inspect the stopping rule.](assets/crosswalk-preview.gif)](https://mmmmmzh.github.io/driving-language-atlas/#crosswalk-response/case/before)
+
+[Explore the crosswalk replay (中文)](https://mmmmmzh.github.io/driving-language-atlas/#crosswalk-response/case/before) · [Browse the atlas](https://mmmmmzh.github.io/driving-language-atlas/) · [Download the open-loop results (JSON)](https://mmmmmzh.github.io/driving-language-atlas/evidence/result-atlas.json) · [Still frame](assets/crosswalk-preview.svg)
 
 ## Selected research
 
 ### DrivoR · What does reinforcement learning add to trajectory planning?
 
-I implemented post-training for DrivoR’s trajectory generator, compared reinforcement learning with supervised training at the same budget, and studied experience replay in a separate experiment. Across **12,146** evaluation scenes, RL gained **0.13481 percentage points** on the planning score (PDMS) over supervised training. This was a single-seed result. The time-to-collision safety metric remained below the original model’s. [Original DrivoR project](https://github.com/valeoai/DrivoR)
+I implemented post-training for DrivoR’s trajectory generator, compared reinforcement learning with supervised training at the same budget, and studied experience replay in a separate experiment. Across **12,146** evaluation scenes, RL gained **0.13481 percentage points** on the planning score (PDMS) over supervised training. This was a single-seed result. The time-to-collision safety metric remained below the original model’s. [How I chose the two baselines](https://github.com/mmmmmzh/mmmmmzh/blob/main/research/drivor.md) · [Original DrivoR project](https://github.com/valeoai/DrivoR)
 
 ### DynaDreamer · Does modeling vehicle dynamics help the policy reach its goal?
 
