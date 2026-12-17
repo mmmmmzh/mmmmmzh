@@ -1,27 +1,40 @@
-# π0.5 on LIBERO · Does choosing demonstrations help?
+# π0.5 on LIBERO · What happens after a mistake?
 
-[中文](#zh) · [Back to May’s profile](https://github.com/mmmmmzh)
+[中文](#zh) · [May’s profile](https://github.com/mmmmmzh) · [openpi](https://github.com/Physical-Intelligence/openpi) · [LIBERO](https://github.com/Lifelong-Robot-Learning/LIBERO)
 
-A robot policy can improve after training on successful demonstrations even when the selection rule adds little. I built the V100 adaptation and evaluation pipeline to study that distinction. The comparison I care about is whether selecting demonstrations gives an advantage over drawing demonstrations at random. Counting how often one trained policy succeeds cannot answer that question on its own.
+I built a V100 training and evaluation pipeline to study how π0.5 adapts from demonstrations. I compared training recipes across three training seeds and kept two evaluation questions separate.
 
-| Part of the study | What I examined |
-| --- | --- |
-| Training recipe | Compared adaptation recipes across three training seeds. |
-| Demonstration selection | Evaluated policies across four LIBERO suites, totaling 16,000 evaluations. I could not verify an advantage from demonstration selection. |
-| Recovery | Examined how policies behaved after a failure in 126 diagnostic rollouts. Recovery behavior varied across training seeds. |
+<img src="../assets/manipulation-sketch.svg" width="440" alt="A schematic gripper misses an object. A dashed line marks a possible retry.">
 
-The four-suite comparison and the recovery rollouts answer different questions. Overall task success tells us how often a policy finishes. For recovery, I want to see what happens *after the mistake*, and whether that behavior repeats across training seeds. I report the selection finding and the recovery finding separately. [My published study summary](https://github.com/mmmmmzh/mmmmmzh/blob/6b4cabbf1d7823e8dfe96142daba746b858a10fe/README.md#selected-research) · [Upstream openpi](https://github.com/Physical-Intelligence/openpi) · [LIBERO benchmark](https://github.com/Lifelong-Robot-Learning/LIBERO)
+*Illustration of the recovery question. The gripper and object are schematic.*
+
+### Recovery after a mistake
+
+In **126 diagnostic rollouts**, I examined the policy’s behavior after a failure. Its recovery behavior varied with the training seed. A useful next question is whether a policy can repeat a recovery when the initial failure stays the same.
+
+<a name="selection"></a>
+
+### Does selecting demonstrations help?
+
+I compared learning from selected demonstrations with learning from randomly sampled successful demonstrations. Across **16,000 evaluations in four LIBERO suites**, I could not verify an additional benefit from selection. An improvement over the starting policy alone would still leave open how much the selection rule contributed.
+
+| Question | Comparison | What to inspect |
+| --- | --- | --- |
+| Did the selection rule help? | Selected vs. randomly sampled demonstrations | Task completion under each strategy |
+| Did the robot recover? | Behavior after a failure across training seeds | Which actions the policy took after the mistake |
+
+The 126 diagnostic rollouts address a separate question. I report them separately from the four-suite evaluation.
 
 <a name="zh"></a>
 
 ## 中文
 
-**用成功示范训练之后，策略完成了更多任务，这能说明选样规则有效吗？** 要回答这个问题，还得比较选择示范和随机抽取示范两种做法。我为 π0.5 搭建了 V100 上的适配与评测流程，用它研究训练配方、示范选择和失败后的恢复行为。
+**机器人失误后，还能把任务做完吗？** 我为 π0.5 搭建了 V100 训练和评测流程，在三个训练种子上比较训练配方。上图用机械臂抓空来说明恢复问题，属于示意图。
 
-| 实验 | 观察到什么 |
-| --- | --- |
-| 训练配方 | 用三个训练种子比较适配配方。 |
-| 示范选择 | 四套 LIBERO 任务共完成 16,000 次评测，尚未验证选样带来额外优势。 |
-| 失败恢复 | 另有 126 个回合专门观察失误后的行为，恢复表现随训练种子变化。 |
+**失误后的恢复。** 我在 **126 个诊断回合**中观察策略失误之后的动作，发现恢复表现会随训练种子变化。值得继续问的是，如果保持最初的失误状态一致，策略能否重复做出有效的纠正动作？
 
-这两类评测值得分开读。任务成功率回答“最后做成了多少次”；恢复诊断追问“已经失手后，策略下一步怎么做，这种行为能否在另一个训练种子上重现”。因此，四套件的评测规模本身无法解释一次失败是怎样恢复的。[已公开的研究摘要](https://github.com/mmmmmzh/mmmmmzh/blob/6b4cabbf1d7823e8dfe96142daba746b858a10fe/README.md#selected-research) · [openpi 上游](https://github.com/Physical-Intelligence/openpi) · [LIBERO 基准](https://github.com/Lifelong-Robot-Learning/LIBERO)
+<a name="zh-selection"></a>
+
+**筛选示范的收益。** 我比较了筛选成功示范和随机抽取成功示范两种训练方式。四套 LIBERO 任务共 **16,000 次评测**，尚未证实筛选能带来额外收益。只比较学习前后的成功率，仍然无法分辨选样规则贡献了多少。
+
+选样实验关注两种学习策略的任务完成率。恢复诊断关注机器人已经失误后采取了什么动作，以及这些动作能否在其他训练种子上重现。两项评测分别报告。

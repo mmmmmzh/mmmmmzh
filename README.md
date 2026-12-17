@@ -1,31 +1,34 @@
-# Hi, I'm May
+# May · World models & policy learning
 
-I study world models and policy learning for autonomous driving and robot manipulation. In driving, I want to know what changes in the chosen trajectory when a planner scores better. In manipulation, I study what a policy can learn from a small set of demonstrations.
+I study **autonomous driving** and **robot manipulation**. When a policy scores higher, I want to see which decisions actually changed.
 
-[简体中文](https://github.com/mmmmmzh/mmmmmzh/blob/main/README.zh-CN.md) · [Email](mailto:meizhehaoo@outlook.com)
+[简体中文](https://github.com/mmmmmzh/mmmmmzh/blob/main/README.zh-CN.md) · [Email](mailto:meizhehaoo@outlook.com) · [Driving replay](https://mmmmmzh.github.io/driving-language-atlas/crosswalk.html) · [Robot learning](https://github.com/mmmmmzh/mmmmmzh/blob/main/research/libero.md)
 
-## Driving Language Atlas
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://mmmmmzh.github.io/driving-language-atlas/crosswalk.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/driving-trace.svg"><img width="100%" src="assets/driving-trace.gif" alt="The vehicle reaches the crosswalk at 2.6 s. Open the camera and speed replay."></picture></a>
+<p><strong>Driving Language Atlas</strong></p>
+<p>I built a replay to check a missed stop. The car reached the crossing at <b>2.6 s</b>. Its lowest speed before entry was <b>4.60 m/s</b>.</p>
+<a href="https://mmmmmzh.github.io/driving-language-atlas/crosswalk.html">Replay the case</a> · <a href="https://github.com/mmmmmzh/driving-language-atlas#readme">Code &amp; data</a>
+</td>
+<td width="50%" valign="top">
+<a href="https://github.com/mmmmmzh/mmmmmzh/blob/main/research/libero.md"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/manipulation-sketch.svg"><img width="100%" src="assets/manipulation-sketch.gif" alt="Illustration of a missed grasp and a possible retry. Read about the recovery study."></picture></a>
+<p><strong>π0.5 on LIBERO</strong></p>
+<p>I built the V100 training and evaluation pipeline. In <b>126 recovery rollouts</b>, behavior varied by training seed. The arm is an illustration.</p>
+<a href="https://github.com/mmmmmzh/mmmmmzh/blob/main/research/libero.md">Recovery notes</a> · <a href="https://github.com/mmmmmzh/mmmmmzh/blob/main/research/libero.md#selection">Selection study</a>
+</td>
+</tr>
+</table>
 
-**Does the planner stop when asked to yield?** I built an open-loop replay that puts the camera views, trajectory and scoring rule side by side. The car reached the crosswalk at **2.6 s**. The lowest recorded speed before entry was **4.60 m/s**, while the rule requires 0.5 s at or below 0.2 m/s.
+## Current research
 
-[![The vehicle reaches the crosswalk at 2.6 s. The minimum speed before entry is 4.60 m/s. Select the replay to inspect the stopping rule.](assets/crosswalk-preview.gif)](https://mmmmmzh.github.io/driving-language-atlas/#crosswalk-response/case/before)
+**How can a planner improve without losing useful behavior?** I implemented post-training for DrivoR’s trajectory generator. At the same budget, reinforcement learning scored about **0.13 percentage points** above supervised training on the planning metric (PDMS) across **12,146 scenes**. This was a single-seed comparison. The time-to-collision score remained below the original model’s. [Why the two baselines matter](https://github.com/mmmmmzh/mmmmmzh/blob/main/research/drivor.md)
 
-[Explore the crosswalk replay (中文)](https://mmmmmzh.github.io/driving-language-atlas/#crosswalk-response/case/before) · [Browse the atlas](https://mmmmmzh.github.io/driving-language-atlas/) · [Download the open-loop results (JSON)](https://mmmmmzh.github.io/driving-language-atlas/evidence/result-atlas.json) · [Still frame](assets/crosswalk-preview.svg)
+**Do two policies with the same score succeed in the same situations?** I independently implemented the dynamics-conditioned world model in DynaDreamer and built a paired evaluation. In the short runs, both policies reached the goal **16 times out of 60**. [How to read the tie](https://github.com/mmmmmzh/mmmmmzh/blob/main/research/dynadreamer.md)
 
-## Selected research
-
-### DrivoR · What does reinforcement learning add to trajectory planning?
-
-I implemented post-training for DrivoR’s trajectory generator, compared reinforcement learning with supervised training at the same budget, and studied experience replay in a separate experiment. Across **12,146** evaluation scenes, RL gained **0.13481 percentage points** on the planning score (PDMS) over supervised training. This was a single-seed result. The time-to-collision safety metric remained below the original model’s. [How I chose the two baselines](https://github.com/mmmmmzh/mmmmmzh/blob/main/research/drivor.md) · [Original DrivoR project](https://github.com/valeoai/DrivoR)
-
-### DynaDreamer · Does modeling vehicle dynamics help the policy reach its goal?
-
-I independently implemented a dynamics-conditioned world model and built a paired evaluation with frozen policies. Across three training seeds and 120 evaluation episodes, **both methods reached the goal in 16 of 60 episodes each**. Longer training was interrupted, so the arrival-rate comparison covers the short runs. [What the 16/60 tie tells us](https://github.com/mmmmmzh/mmmmmzh/blob/main/research/dynadreamer.md)
-
-### π0.5 on LIBERO · Which demonstrations help a robot policy adapt?
-
-I built the V100 training and evaluation pipeline to test demonstration selection, data coverage, and recovery. The study included **16,000 evaluations across four LIBERO suites** and 126 rollouts focused on recovery. I found no verified advantage from demonstration selection, and recovery varied across training seeds. [How I evaluated demonstration selection and recovery](https://github.com/mmmmmzh/mmmmmzh/blob/main/research/libero.md)
+**Which demonstrations help a robot adapt?** I compared selected demonstrations with random draws across four LIBERO suites. **16,000 evaluations** did not establish an advantage for selection. [How I separated selection from recovery](https://github.com/mmmmmzh/mmmmmzh/blob/main/research/libero.md#selection)
 
 ## Engineering
 
-**Fund Rebalance Agent** is an offline LangGraph application I built to make agent decisions auditable. You can follow a research proposal through deterministic risk checks, human review, and an audit log in Streamlit using synthetic data. [See one review without installing (中文)](https://github.com/mmmmmzh/fund-rebalance-agent/blob/5ab85858ca2224780d3ea503753e04f6a2107f9f/README.md#一次周五候选复核) · [Code and local demo](https://github.com/mmmmmzh/fund-rebalance-agent#readme)
+[**Fund Rebalance Agent**](https://github.com/mmmmmzh/fund-rebalance-agent#readme) · I built an offline LangGraph workflow that records what an agent proposed, what passed the checks and what a person approved. [Walk through a synthetic example (中文)](https://github.com/mmmmmzh/fund-rebalance-agent/blob/5ab85858ca2224780d3ea503753e04f6a2107f9f/README.md#一次周五候选复核)

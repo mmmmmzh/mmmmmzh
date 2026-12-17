@@ -1,35 +1,31 @@
-# DrivoR · Which baseline am I beating?
+# DrivoR · What did reinforcement learning add?
 
-[中文](#zh) · [Back to my profile](https://github.com/mmmmmzh)
+[中文](#zh) · [May’s profile](https://github.com/mmmmmzh) · [Original DrivoR project](https://github.com/valeoai/DrivoR)
 
-I wanted to know what reinforcement learning added to a trajectory generator that could already be fine-tuned with supervision. I implemented the post-training comparison and held the training budget fixed. I also studied experience replay in a separate experiment.
+I implemented post-training for the DrivoR trajectory generator. To isolate the effect of reinforcement learning, I kept the training budget fixed and compared against supervised post-training. I studied experience replay in a separate experiment.
 
-### Two comparisons answer two questions
+![The planning score and time-to-collision metric use different reference models.](../assets/drivor-comparisons.svg)
 
-| Question | Comparison | What I observed |
+| What I checked | Reference for the RL policy | Result |
 | --- | --- | --- |
-| What did RL add at the same budget? | RL vs. supervised post-training | PDMS increased by **0.13481 percentage points** across **12,146 evaluation scenes**. |
-| Did the updated planner retain the original time-to-collision score? | RL vs. the original model | The TTC metric remained **below the original model**. |
+| Planning score (PDMS) at the same budget | Supervised post-training | **+0.13481 percentage points** across 12,146 evaluation scenes |
+| Time-to-collision metric (TTC) | Original DrivoR model | **Lower than the original model** |
 
-A higher aggregate score against supervised training can coexist with a lower component score against the starting model. The metric and the baseline both change between the two rows.
+A gain against supervised post-training tells me what RL added under that budget. The TTC comparison asks whether the updated planner retained a property of the starting model. The two rows use different metrics and different references.
 
-This run used **one training seed**. A large evaluation set helps describe that run. It cannot tell me whether the gain survives a different training seed. To check that, I would repeat the matched comparison across seeds and inspect the scenes that gained planning score but lost TTC.
-
-[Published result summary](https://github.com/mmmmmzh/mmmmmzh/blob/35693b40818c69679fc4d58c815daf702c06f6fc/README.md#selected-research) · [Original DrivoR project](https://github.com/valeoai/DrivoR)
+**What I would check next.** This comparison used one training seed. I would repeat it across seeds, then inspect the trajectories in scenes where planning score rose but TTC fell. The number of evaluation scenes cannot establish consistency across training runs.
 
 <a name="zh"></a>
 
 ## 中文
 
-**强化学习的增量，是和谁比出来的？** 我为 DrivoR 的轨迹生成器实现了后训练。在预算相同的条件下，我比较了强化学习和监督训练。经验回放放在另一组实验中单独研究。
+**强化学习给轨迹生成器多带来了什么？** 我实现了 DrivoR 的轨迹生成器后训练，在相同训练预算下比较强化学习和监督训练。经验回放另做了一组实验。
 
-| 想回答的问题 | 比较对象 | 观察到的结果 |
+| 研究问题 | 强化学习组和谁比 | 结果 |
 | --- | --- | --- |
-| 相同预算下加入强化学习，综合评分怎样变化？ | 强化学习与监督后训练 | 在 **12,146 个评测场景**上，规划综合评分 PDMS 提高 **0.13481 个百分点**。 |
-| 新策略是否保住了原模型的碰撞时间指标？ | 强化学习与原始模型 | 碰撞时间指标 TTC 仍然**低于原始模型**。 |
+| 相同预算下，规划综合评分 PDMS 怎样变化？ | 监督后训练组 | 12,146 个评测场景上高 **0.13481 个百分点** |
+| 碰撞时间指标 TTC 是否保住了原模型的水平？ | 原始 DrivoR | **仍然低于原模型** |
 
-两行的比较对象和指标都不同。相对监督训练，综合评分有所提高。回到原模型这条基线，TTC 的差距仍在。
+两行的指标和参照组都不同。第一行回答引入强化学习后，规划综合评分比监督后训练高多少。第二行回到原始模型，检查碰撞时间指标是否退步。
 
-这次只用了**一个训练种子**。评测场景多，能帮助描述这次运行的表现。要判断换个训练种子后增量是否还在，我会重复同预算对照，再检查哪些场景的综合评分上升、TTC 却下降。
-
-[已公开的结果摘要](https://github.com/mmmmmzh/mmmmmzh/blob/35693b40818c69679fc4d58c815daf702c06f6fc/README.md#selected-research) · [DrivoR 原项目](https://github.com/valeoai/DrivoR)
+**接下来值得检查的事。** 当前结果只来自一个训练种子。要判断增量是否稳定，我会重复不同训练种子的配对对照，并单独查看综合评分上升、TTC 下降的场景。

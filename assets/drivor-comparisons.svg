@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 378" width="1120" height="378" role="img" aria-labelledby="t d">
+<title id="t">One policy, two comparisons</title><desc id="d">At the same budget, the RL policy gained 0.13481 planning score points on a percentage scale. Its TTC metric remained below the original model.</desc>
+<style>text{font-family:"Segoe UI",Arial,"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}.number{font-family:"Segoe UI",Arial,"Microsoft YaHei",sans-serif;font-weight:650}.code{font-family:Consolas,"SFMono-Regular",monospace}</style>
+<rect x="1" y="1" width="1118" height="376" fill="#f6f9f9" rx="19" stroke="#cfdadd" stroke-width="2"/>
+<text x="34" y="44" font-size="20" fill="#126f67" text-anchor="start" font-weight="700" class="" letter-spacing="1.1">DRIVOR    /    TRAJECTORY POST-TRAINING</text>
+<text x="1086" y="44" font-size="20" fill="#536c7b" text-anchor="end" font-weight="600" class="" >12,146 scenes   ·   one training seed</text>
+<path d="M34 65L1086 65" fill="none" stroke="#ccdadf" stroke-width="1" />
+<rect x="34" y="94" width="242" height="251" fill="#142f3d" rx="14" />
+<text x="155" y="196" font-size="35" fill="white" text-anchor="middle" font-weight="700" class="" >RL policy</text>
+<text x="155" y="232" font-size="23" fill="#bfd7e7" text-anchor="middle" font-weight="500" class="" >after training</text>
+<path d="M276 151L326 151" fill="none" stroke="#8ca7b5" stroke-width="3" />
+<circle cx="323" cy="151" r="6" fill="#688999" />
+<rect x="331" y="94" width="755" height="114" fill="#ffffff" rx="12" stroke="#d6e2e5"/>
+<text x="354" y="142" font-size="32" fill="#142f3d" text-anchor="start" font-weight="650" class="" >Planning score</text>
+<text x="354" y="177" font-size="22" fill="#526979" text-anchor="start" font-weight="500" class="" >vs. supervised post-training</text>
+<rect x="784" y="102" width="294" height="98" fill="#d8f2eb" rx="10" />
+<text x="931" y="143" font-size="35" fill="#066b61" text-anchor="middle" font-weight="700" class="" >+0.13481</text>
+<text x="931" y="175" font-size="21" fill="#066b61" text-anchor="middle" font-weight="550" class="" >percentage points</text>
+<path d="M276 288L326 288" fill="none" stroke="#8ca7b5" stroke-width="3" />
+<circle cx="323" cy="288" r="6" fill="#688999" />
+<rect x="331" y="231" width="755" height="114" fill="#ffffff" rx="12" stroke="#d6e2e5"/>
+<text x="354" y="279" font-size="32" fill="#142f3d" text-anchor="start" font-weight="650" class="" >Time to collision</text>
+<text x="354" y="314" font-size="22" fill="#526979" text-anchor="start" font-weight="500" class="" >vs. original DrivoR</text>
+<rect x="784" y="239" width="294" height="98" fill="#fbe7db" rx="10" />
+<text x="931" y="280" font-size="35" fill="#a34225" text-anchor="middle" font-weight="700" class="" >Lower</text>
+<text x="931" y="312" font-size="21" fill="#a34225" text-anchor="middle" font-weight="550" class="" >than the original</text>
+</svg>

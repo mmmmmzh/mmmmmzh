@@ -1,24 +1,30 @@
 # DynaDreamer · What does a 16–16 tie tell us?
 
-[中文](#zh) · [Back to May’s profile](https://github.com/mmmmmzh)
+[中文](#zh) · [May’s profile](https://github.com/mmmmmzh) · [Original DynaDreamer paper](https://arxiv.org/abs/2607.13410v1)
 
-Does giving a world model vehicle-dynamics information help a driving policy reach its goal? I independently implemented the dynamics-conditioned model and built a paired evaluation. I froze the baseline and dynamics-conditioned policies before evaluation so neither could keep learning during the comparison. I also built checkpoint recovery and environment diagnostics for the reproduction.
+I independently implemented a world model conditioned on vehicle dynamics and built a paired evaluation. I also added checkpoint recovery and environment diagnostics. I froze both policies before evaluation so neither could continue learning during the comparison.
 
-| Frozen policy | Episodes that reached the goal | Arrival rate |
+![Both policies reached their goal 16 times in 60 episodes. The bars show totals only.](../assets/dynadreamer-arrivals.svg)
+
+Across three training seeds and 120 evaluation episodes, each policy reached its goal in **16 of 60 episodes** (26.7%). A shared route fault interrupted longer training, so these numbers describe the short runs.
+
+### What an aggregate score leaves out
+
+Imagine putting the outcomes side by side for every matched pair. Let **k** be the number of pairs where both policies arrived. The published totals give us the following accounting.
+
+| Baseline outcome | Dynamics policy arrived | Dynamics policy missed |
 | --- | ---: | ---: |
-| Baseline | 16 of 60 | 26.7% |
-| Dynamics-conditioned | 16 of 60 | 26.7% |
+| Arrived | k | 16 − k |
+| Missed | 16 − k | 28 + k |
 
-Across three training seeds and 120 evaluation episodes, the observed difference in arrival rate was **zero percentage points**. That still leaves an interesting question. Did the two policies reach the goal in the same situations? Even with identical totals, the dynamics-conditioned policy could have rescued some baseline failures and lost some baseline successes. Answering that requires the outcome of each matched pair. The aggregate counts do not resolve it.
-
-A route fault shared by the two methods interrupted longer training. The table describes the short runs. [My published evaluation summary](https://github.com/mmmmmzh/mmmmmzh/blob/6b4cabbf1d7823e8dfe96142daba746b858a10fe/README.md#selected-research) · [Earlier project status](https://github.com/mmmmmzh/mmmmmzh/blob/0d972a8034858ddc23838483ea21e139ea905b06/README.md#selected-work) · [Original DynaDreamer paper](https://arxiv.org/abs/2607.13410v1)
+Both off-diagonal counts must be equal. To see which situations changed, I would inspect the episodes in those two cells. The table is an identity derived from the public totals. It does not report the observed value of k.
 
 <a name="zh"></a>
 
 ## 中文
 
-**两种方法都到达 16 次，还能从中看出什么？** 我独立实现了以车辆动力学为条件的世界模型，搭建了配对评测、断点恢复和环境诊断流程。为了比较已经学到的策略，我在评测前冻结基线策略和动力学条件策略，评测期间两组权重都保持固定。
+**到达次数相同，成功的场景也相同吗？** 我独立实现了以车辆动力学为条件的世界模型，并搭建了配对评测、断点恢复和环境诊断流程。评测前我冻结两组策略，确保它们在比较过程中保持不变。
 
-三个训练种子合计评测 120 回合。基线在 60 回合中到达目标 16 次，动力学条件策略也是 16/60，两组到达率均约 26.7%，观察到的差值为 0 个百分点。单看这两个总数，仍不知道两组成功的是不是同一批情形。要弄清动力学条件帮到了哪些场景，还需要逐对统计“基线失败而动力学组成功”和“基线成功而动力学组失败”。
+三个训练种子合计 120 回合。两组各到达 **16/60 次**，到达率均约 26.7%。共同的路线故障导致后续长程训练中断，以上结果限于短程训练。
 
-两种方法后来都受到同一环境路线问题的影响，长程训练中断。这组到达率结论限于已完成的短程训练。[已公开的评测摘要](https://github.com/mmmmmzh/mmmmmzh/blob/6b4cabbf1d7823e8dfe96142daba746b858a10fe/README.md#selected-research) · [早期项目记录](https://github.com/mmmmmzh/mmmmmzh/blob/0d972a8034858ddc23838483ea21e139ea905b06/README.md#selected-work)
+把同场景的两次结果放到一起。假设有 **k** 对两边都成功，那么仅基线到达和仅动力学组到达的数量都等于 **16 − k**，两边都失败的数量是 **28 + k**。这里的 k 只是符号，表格根据公开总数推导。要解释动力学信息改变了哪些行为，最值得看的是两个方向上各自成功的场景。
